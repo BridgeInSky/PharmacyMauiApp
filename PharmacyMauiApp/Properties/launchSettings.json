@@ -1,0 +1,31 @@
+{
+  "profiles": {
+    "Windows Machine": {
+      "commandName": "MsixPackage",
+      "nativeDebugging": false
+    },
+    "PharmacyMauiApp (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "PharmacyMauiApp (Unpackaged)": {
+      "commandName": "Project"
+    },
+    "Android Emulator - API 34": {
+      "commandName": "AndroidEmulator",
+      "androidEmulator": "pixel_5_-_api_34",
+      "authenticationMode": "None"
+    },
+    "Android Device - Physical Device": {
+      "commandName": "AndroidDevice"
+    },
+    "iOS Simulator - iPhone 15 Pro": {
+      "commandName": "iOSSimulator",
+      "deviceName": "iPhone 15 Pro",
+      "runtimeIdentifier": "iossimulator-x64"
+    },
+    "iOS Device": {
+      "commandName": "iOSDevice",
+      "packageTargetFramework": "net8.0-ios"
+    }
+  }
+}

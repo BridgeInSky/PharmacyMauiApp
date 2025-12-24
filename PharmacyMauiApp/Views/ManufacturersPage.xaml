@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PharmacyMauiApp.Models"
+             xmlns:viewModels="clr-namespace:PharmacyMauiApp.ViewModels"
+             x:Class="PharmacyMauiApp.Views.ManufacturersPage"
+             Title="Производители">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Добавить" Command="{Binding AddManufacturerCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Поиск -->
+        <Frame Grid.Row="0" Margin="10" Padding="10">
+            <Grid ColumnDefinitions="*, Auto">
+                <Entry Grid.Column="0" 
+                       Placeholder="Поиск производителей..."
+                       Text="{Binding SearchText}" />
+                <Button Grid.Column="1" 
+                        Text="Найти" 
+                        Command="{Binding SearchManufacturersCommand}" 
+                        Margin="5,0,0,0" />
+            </Grid>
+        </Frame>
+
+        <!-- Список производителей -->
+        <RefreshView Grid.Row="1" 
+                     Command="{Binding LoadManufacturersCommand}"
+                     IsRefreshing="{Binding IsBusy}">
+
+            <CollectionView ItemsSource="{Binding Manufacturers}"
+                           SelectionMode="None"
+                           Margin="10">
+
+                <CollectionView.Header>
+                    <Label Text="Производители лекарств" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           Margin="0,10" 
+                           HorizontalTextAlignment="Center" />
+                </CollectionView.Header>
+
+                <CollectionView.EmptyView>
+                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="Нет производителей" FontSize="16" />
+                        <Button Text="Добавить первого" 
+                                Command="{Binding AddManufacturerCommand}" 
+                                Margin="0,10" />
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Manufacturer">
+                        <Frame Margin="5" Padding="10" BackgroundColor="#F5F5F5">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!-- Название и кнопки -->
+                                <Label Grid.Row="0" Grid.Column="0"
+                                       Text="{Binding Name}" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#2E7D32" />
+
+                                <HorizontalStackLayout Grid.Row="0" Grid.Column="1">
+                                    <Button Text="✏️" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:ManufacturersViewModel}}, Path=EditManufacturerCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent"
+                                            WidthRequest="40"
+                                            HeightRequest="40" />
+                                    <Button Text="🗑️" 
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:ManufacturersViewModel}}, Path=DeleteManufacturerCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent"
+                                            WidthRequest="40"
+                                            HeightRequest="40" />
+                                </HorizontalStackLayout>
+
+                                <!-- Страна -->
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+                                    <Label Text="Страна:" FontAttributes="Bold" />
+                                    <Label Text="{Binding Country}" Margin="5,0,0,0" />
+                                </HorizontalStackLayout>
+
+                                <!-- Контакты -->
+                                <HorizontalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+                                    <Label Text="Тел:" FontAttributes="Bold" />
+                                    <Label Text="{Binding Phone}" Margin="5,0,10,0" />
+                                    <Label Text="Email:" FontAttributes="Bold" />
+                                    <Label Text="{Binding Email}" Margin="5,0,0,0" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

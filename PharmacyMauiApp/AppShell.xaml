@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:PharmacyMauiApp.Views"
+       x:Class="PharmacyMauiApp.AppShell"
+       Title="PharmacyMauiApp">
+
+    <ShellContent
+        Title="Производители"
+        ContentTemplate="{DataTemplate views:ManufacturersPage}"
+        Route="ManufacturersPage" />
+
+    <ShellContent
+        Title="Производитель"
+        ContentTemplate="{DataTemplate views:ManufacturerDetailPage}"
+        Route="ManufacturerDetailPage" />
+
+</Shell>
+    
+    
+    
+    
+    
+<!--<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:PharmacyMauiApp.Views"
+       x:Class="PharmacyMauiApp.AppShell"
+       Title="Pharmacy App">
+
+    --><!-- Убедимся что страницы зарегистрированы правильно --><!--
+    <ShellContent
+        Title="Производители"
+        ContentTemplate="{DataTemplate views:ManufacturersPage}"
+        Route="ManufacturersPage" />
+
+    --><!-- Убираем вторую страницу из Shell, если на неё не ведёт навигация -->
+    <!-- <ShellContent
+        Title="Производитель"
+        ContentTemplate="{DataTemplate views:ManufacturerDetailPage}"
+        Route="ManufacturerDetailPage" /> --><!--
+
+</Shell>-->
+
+
+
+
+<!--<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="PharmacyMauiApp.AppShell"
+       Title="Pharmacy App">
+
+    <ShellContent
+        Title="Производители"
+        ContentTemplate="{DataTemplate views:ManufacturersPage}"
+        Route="ManufacturersPage" />
+
+</Shell>-->
+
+
+
+
+<!--<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       x:Class="PharmacyMauiApp.AppShell"
+       Title="Pharmacy App">
+
+    <ShellContent Title="Производители">
+        <ShellContent.ContentTemplate>
+            <DataTemplate>
+                <views:ManufacturersPage />
+            </DataTemplate>
+        </ShellContent.ContentTemplate>
+    </ShellContent>
+
+</Shell>-->
